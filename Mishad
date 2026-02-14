@@ -1,0 +1,368 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mishadland 💙💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  margin: 0;
+  font-family: 'Oswald', sans-serif;
+  background-color: #1E90FF;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+  position: relative;
+}
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+  position: relative;
+  z-index: 2;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+nav button {
+  background-color: #FF69B4;
+  color: black;
+  border: none;
+  padding: 10px 15px;
+  margin: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 8px;
+  transition: 0.2s;
+}
+nav button:hover {
+  background-color: white;
+  color: black;
+}
+section {
+  display: none;
+  text-align: left;
+}
+.active {
+  display: block;
+}
+.card {
+  background: white;
+  color: black;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 10px 0;
+}
+input, textarea, select {
+  padding: 8px;
+  margin: 5px 0;
+  width: 100%;
+}
+img {
+  width: 200px;
+  margin: 10px;
+  cursor: pointer;
+  border: 2px solid #FF69B4;
+}
+#photoView {
+  margin-top: 15px;
+}
+.scrollable {
+  max-height: 300px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+#flowerCanvas {
+  position: fixed;
+  top:0;
+  left:0;
+  z-index:1;
+  pointer-events:none;
+}
+@media(max-width:600px){
+  nav button {
+    width: 45%;
+    margin: 5px 2%;
+  }
+  img {
+    width: 100%;
+  }
+}
+</style>
+</head>
+<body>
+
+<canvas id="flowerCanvas"></canvas>
+
+<script>
+// FLOWER/ROSES ANIMATION
+const canvas = document.getElementById('flowerCanvas');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+const ctx = canvas.getContext('2d');
+let flowers = [];
+for(let i=0;i<50;i++){
+  flowers.push({
+    x: Math.random()*canvas.width,
+    y: Math.random()*canvas.height,
+    size: Math.random()*20+10,
+    speed: Math.random()*2+1,
+    color: 'pink'
+  });
+}
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  flowers.forEach(f=>{
+    ctx.beginPath();
+    ctx.arc(f.x,f.y,f.size,0,Math.PI*2);
+    ctx.fillStyle=f.color;
+    ctx.fill();
+    f.y += f.speed;
+    if(f.y>canvas.height) f.y= -f.size;
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+
+// PASSWORD PROMPT
+setTimeout(()=>{
+  let password = prompt("Enter your access code 💖\nHint: Who is the duo making chaos and love together?");
+  if(password !== "AmberMishad"){
+    document.body.innerHTML = "<h1>Access Denied 💔</h1><p>Try again later</p>";
+  }
+}, 500);
+</script>
+
+<div class="container">
+<h1>Welcome to Mishadland 💙💖</h1>
+<p>Your private love & life playground powered by Amber energy 🌸✨</p>
+
+<nav>
+<button onclick="showTab('home')">Home</button>
+<button onclick="showTab('love')">Love Letter</button>
+<button onclick="showTab('planner')">Planner</button>
+<button onclick="showTab('mood')">Mood Tracker</button>
+<button onclick="showTab('future')">Future Plans</button>
+<button onclick="showTab('quotes')">Quotes</button>
+<button onclick="showTab('music')">Music</button>
+<button onclick="showTab('photos')">Photos</button>
+<button onclick="showTab('hottakes')">Hot Takes 🔥</button>
+</nav>
+
+<section id="home" class="active">
+<h2>Home</h2>
+<p>Mishad you are my favorite twink bear butch queen 🐻💖</p>
+<p>Explore Mishadland using the tabs above</p>
+</section>
+
+<section id="love">
+<h2>Love Letter</h2>
+<div class="card scrollable">
+<p>
+Mishad  
+
+From the first day we connected you have been my anchor my laughter and my calm in the storm Long distance has not changed what I feel for you it has only made it stronger Thank you for always showing up for supporting me when I needed it most and for loving me even when I frustrate you You have held me up literally and emotionally and I want you to know I notice every little thing I love our shared jokes our skin to skin moments our dreams whispered in the quiet nights You make me feel seen loved and safe Every plan we make every silly argument every song we blast it is all part of this story we are writing together I cannot wait for the future we are building the adventures we will go on and the love that keeps growing You are my favorite person my home and my heart You are my safe place my best friend and my partner in all things I want you to remember that no matter what happens we are in this together and nothing can take that away Thank you for being you for being consistent for being loving for being patient I see you and I appreciate you and I love you more than words can hold  
+
+Forever your lesbian 💖
+</p>
+</div>
+</section>
+
+<section id="planner">
+<h2>Mission Planner</h2>
+<input type="date" id="planDate">
+<textarea id="planText" rows="4" placeholder="Today's objectives"></textarea>
+<button onclick="savePlan()">Save</button>
+<div id="planList"></div>
+</section>
+
+<section id="mood">
+<h2>Mood Tracker</h2>
+<select id="moodSelect">
+<option value="1">1 - Low 😔</option>
+<option value="2">2 - Stressed 😓</option>
+<option value="3">3 - Meh 😐</option>
+<option value="4">4 - Good 🙂</option>
+<option value="5">5 - Amazing 😁</option>
+</select>
+<button onclick="saveMood()">Log Mood</button>
+<div id="moodResult"></div>
+<div id="moodTip"></div>
+</section>
+
+<section id="future">
+<h2>Future Plans</h2>
+<textarea id="futureText" rows="4" placeholder="Dreams trips or goals"></textarea>
+<button onclick="saveFuture()">Save Plan</button>
+<div id="futureList"></div>
+</section>
+
+<section id="quotes">
+<h2>Quotes & Encouragement</h2>
+<div class="card">"Love is the only gold." - Beyoncé</div>
+<div class="card">"Your consistency makes me feel safe." - Amber</div>
+<div class="card">"You are stronger than you realize."</div>
+<div class="card">"Together we can face anything." - Amber 💖</div>
+<div class="card">"Even the smallest progress is still progress."</div>
+</section>
+
+<section id="music">
+<h2>Soundtrack of Us</h2>
+<p>Hands to Heaven – Beyoncé 💖</p>
+<iframe width="300" height="170" src="https://www.youtube.com/embed/8_XGxdx36Kc" frameborder="0" allowfullscreen></iframe>
+<p>Alternate Tabs Songs Coming Soon</p>
+</section>
+
+<section id="photos">
+<h2>Photo Gallery</h2>
+<p>Click an image to enlarge</p>
+<img src="photo1.jpg" onclick="enlarge(this)">
+<img src="photo2.jpg" onclick="enlarge(this)">
+<div id="photoView"></div>
+</section>
+
+<section id="hottakes">
+<h2>Hot Takes 🔥</h2>
+<select id="authorSelect">
+  <option value="Amber">Amber 💖</option>
+  <option value="Mishad">Mishad 💙</option>
+</select>
+<textarea id="hotTakeText" rows="3" placeholder="Drop your hot take here"></textarea>
+<button onclick="saveHotTake()">Submit</button>
+<div id="hotTakeList" class="scrollable"></div>
+</section>
+
+<script>
+function showTab(tab){
+  document.querySelectorAll("section").forEach(sec=>sec.classList.remove("active"));
+  document.getElementById(tab).classList.add("active");
+}
+
+function savePlan(){
+  let date = document.getElementById("planDate").value;
+  let text = document.getElementById("planText").value;
+  if(!date||!text) return;
+  localStorage.setItem("plan_"+date,text);
+  displayPlans();
+}
+function displayPlans(){
+  let container = document.getElementById("planList");
+  container.innerHTML="";
+  let plans=[];
+  for(let key in localStorage){
+    if(key.startsWith("plan_")){
+      plans.push({date:key.replace("plan_",""),text:localStorage[key]});
+    }
+  }
+  plans.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  plans.forEach(p=>{
+    let div=document.createElement("div");
+    div.className="card";
+    div.textContent=p.date+": "+p.text;
+    container.appendChild(div);
+  });
+}
+displayPlans();
+
+function saveFuture(){
+  let text=document.getElementById("futureText").value.trim();
+  if(!text) return;
+  let list=JSON.parse(localStorage.getItem("future")||"[]");
+  list.push({author:"Amber",text:text});
+  localStorage.setItem("future",JSON.stringify(list));
+  displayFuture();
+}
+function displayFuture(){
+  let list=JSON.parse(localStorage.getItem("future")||"[]");
+  let container=document.getElementById("futureList");
+  container.innerHTML="";
+  let grouped={};
+  list.forEach(item=>{
+    let key=item.text.toLowerCase();
+    if(!grouped[key]) grouped[key]=[];
+    grouped[key].push(item.author);
+  });
+  for(let key in grouped){
+    let div=document.createElement("div");
+    div.className="card";
+    div.textContent=grouped[key].join(", ")+": "+key;
+    container.appendChild(div);
+  }
+}
+displayFuture();
+
+let moods=JSON.parse(localStorage.getItem("moods")||"[]");
+function saveMood(){
+  let mood=parseInt(document.getElementById("moodSelect").value);
+  moods.push(mood);
+  localStorage.setItem("moods",JSON.stringify(moods));
+  analyzeMood();
+}
+function analyzeMood(){
+  let last7=moods.slice(-7);
+  if(last7.length===0) return;
+  let avg=last7.reduce((a,b)=>a+b,0)/last7.length;
+  let counts={};
+  last7.forEach(m=>counts[m]=(counts[m]||0)+1);
+  let popular=Object.keys(counts).reduce((a,b)=>counts[a]>counts[b]?a:b);
+  document.getElementById("moodResult").innerHTML=`7-Day Avg: ${avg.toFixed(2)} | Most Frequent Mood: ${popular}`;
+  let tip="";
+  if(popular==1||popular==2) tip="Looks like you are stressed 😔 Amber says take a 10 min break and blast some Beyoncé 💙";
+  if(popular==3) tip="Feeling meh? Amber says text me and laugh at something stupid 😂";
+  if(popular==4||popular==5) tip="Happy a lot? Keep that energy up Amber is proud 💖";
+  document.getElementById("moodTip").innerHTML=tip;
+}
+analyzeMood();
+
+function enlarge(img){
+  document.getElementById("photoView").innerHTML="<img src='"+img.src+"' width='400'>";
+}
+
+function saveHotTake(){
+  let author=document.getElementById("authorSelect").value;
+  let text=document.getElementById("hotTakeText").value.trim();
+  if(!text) return;
+  let list=JSON.parse(localStorage.getItem("hottakes")||"[]");
+  list.push({author:author,text:text});
+  localStorage.setItem("hottakes",JSON.stringify(list));
+  displayHotTakes();
+  document.getElementById("hotTakeText").value="";
+  popHearts();
+}
+function displayHotTakes(){
+  let list=JSON.parse(localStorage.getItem("hottakes")||"[]");
+  let container=document.getElementById("hotTakeList");
+  container.innerHTML="";
+  list.forEach(item=>{
+    let div=document.createElement("div");
+    div.className="card";
+    div.style.borderColor=item.author==="Amber"?"#FF69B4":"#1E90FF";
+    div.textContent=item.author+": "+item.text;
+    container.appendChild(div);
+  });
+}
+displayHotTakes();
+
+// Floating hearts on hot take submit
+function popHearts(){
+  for(let i=0;i<15;i++){
+    let heart=document.createElement("div");
+    heart.textContent="💖";
+    heart.style.position="fixed";
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.top=Math.random()*window.innerHeight+"px";
+    heart.style.fontSize="20px";
+    heart.style.pointerEvents="none";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),2000+Math.random()*1000);
+  }
+}
+</script>
+</body>
+</html>
